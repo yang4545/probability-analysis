@@ -356,20 +356,11 @@ export default function Calculator({ game }: { game: GameId }) {
               <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
                 <div className="col-span-2">
                   <Field label="卡池">
-                    <select
+                    <Segmented
+                      options={g.banners.map((id) => ({ value: id, label: `${BANNERS[id].kind}活動祈願` }))}
                       value={bannerId}
-                      onChange={(e) => switchBanner(e.target.value as BannerId)}
-                      className={`${inputClass} cursor-pointer font-bold`}
-                    >
-                      {g.banners.map((id) => {
-                        const b = BANNERS[id];
-                        return (
-                          <option key={id} value={id}>
-                            {b.kind}活動祈願 ({(b.baseRate * 100).toFixed(1)}% · {b.hardPity} 抽保底 · UP {b.upRate * 100}%)
-                          </option>
-                        );
-                      })}
-                    </select>
+                      onChange={switchBanner}
+                    />
                   </Field>
                 </div>
                 <div className="col-span-2">
