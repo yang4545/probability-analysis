@@ -1,54 +1,164 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChartSpline, Sigma, Target } from "lucide-react";
+import { BANNERS, type BannerId } from "@/lib/gacha";
+
+const GAMES: {
+  href: string;
+  theme: string;
+  icon: string;
+  name: string;
+  en: string;
+  tagline: string;
+  banners: BannerId[];
+}[] = [
+  {
+    href: "/genshin",
+    theme: "theme-genshin",
+    icon: "/game1.jpeg",
+    name: "原神",
+    en: "Genshin Impact",
+    tagline: "限定角色 · 定軌武器 · 命定值",
+    banners: ["genshin-character", "genshin-weapon"],
+  },
+  {
+    href: "/hsr",
+    theme: "theme-hsr",
+    icon: "/game2.jpeg",
+    name: "崩壞：星穹鐵道",
+    en: "Honkai: Star Rail",
+    tagline: "限定角色 · 限定光錐 · 大保底",
+    banners: ["hsr-character", "hsr-lightcone"],
+  },
+];
+
+const FEATURES = [
+  { icon: Sigma, title: "期望抽數", desc: "動態規劃精確計算，不是模擬估計" },
+  { icon: ChartSpline, title: "達成率曲線", desc: "任意抽數的累積達成機率" },
+  { icon: Target, title: "里程碑", desc: "每一命、每一精需要準備多少" },
+];
+
+function GuideCorner({ className }: { className: string }) {
+  return (
+    <span
+      className={`absolute z-10 h-4 w-4 rounded-[5px] border border-white/40 bg-white/20 backdrop-blur-md ${className}`}
+    />
+  );
+}
 
 export default function Home() {
   return (
-    <div className="w-full h-full bg-zinc-50 flex items-center justify-center">
-      <Image src={'/bg.jpg'} width={1000} height={500} className="h-full w-full fixed z-0 top-0 left-0" alt="星空背景"></Image>
-      <div className="absolute w-[500px] h-full border-l border-r border-dashed border-zinc-200/50"></div>
-      <div className="absolute w-full h-[500px] border-t border-b border-dashed border-zinc-200/50">
-        <div className="flex justify-center items-center">
-          <div className="relative w-[500px] h-[500px]">
-            <span className="bg-white/50 backdrop-blur-md border border-zinc-300 rounded-[6px] absolute -top-2 -left-2 p-2 z-10"></span>
-            <span className="bg-white/50 backdrop-blur-md border border-zinc-300 rounded-[6px] absolute -top-2 -right-2 p-2 z-10"></span>
-            <span className="bg-white/50 backdrop-blur-md border border-zinc-300 rounded-[6px] absolute -bottom-2 -left-2 p-2 z-10"></span>
-            <span className="bg-white/50 backdrop-blur-md border border-zinc-300 rounded-[6px] absolute -bottom-2 -right-2 p-2 z-10"></span>
-            <div className="flex flex-col bg-zinc-100/20 backdrop-blur-lg p-6 border-l border-r border-b border-dashed border-zinc-200/50 h-[500px]">
-              <div className="text-center">
-                <p className="opacity-50 text-[14px] text-white font-bold">遊戲抽卡機率分析</p>
-                <h1 className="text-xl font-bold text-white">歡迎，請在下方選擇您要模擬的遊戲。</h1>
-              </div>
-              <div className="flex flex-col gap-5 py-5 ">
-                <button className="group flex space-x-4 items-center bg-white/30 backdrop-blur-2xl p-4 px-5 hover:from-background hover:border-dashed border-zinc-100 hover:border-pink-400 hover:border-2 transition-all cursor-pointer hover:scale-105 hover:bg-pink-100">
-                  <Image src={'/game1.jpeg'} width={40} height={40} alt="原神" className="rounded-xl"></Image>
-                  <div className="flex flex-col items-start justify-center">
-                    <p className="font-bold">原神</p>
-                    <p className="font-sans font-bold opacity-50">Genshin Impact</p>
+    <div className="relative min-h-full overflow-hidden text-white">
+      <Image src="/bg.jpg" alt="星空背景" fill priority sizes="100vw" className="fixed! -z-20 object-cover" />
+      <div className="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgb(30_25_70/0.25),rgb(8_10_30/0.65))]" />
+
+      {/* 虛線參考線 */}
+      <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-[920px] -translate-x-1/2 border-x border-dashed border-white/15 md:block" />
+
+      <main className="relative mx-auto flex min-h-full max-w-[920px] flex-col px-5 py-14 md:px-10">
+        {/* Hero */}
+        <header className="text-center">
+          <p className="text-xs font-bold tracking-[0.35em] text-white/50">GACHA PROBABILITY ANALYSIS</p>
+          <h1 className="font-serif-tc mt-4 text-4xl font-bold drop-shadow-lg sm:text-5xl">
+            <span className="text-[#e7c36a]">✦</span> 遊戲抽卡機率分析 <span className="text-[#b9a3f0]">✦</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/70">
+            輸入想抽的目標、目前的墊抽數與保底狀態，算出需要準備多少抽，以及手上的資源有多少機率達成。
+          </p>
+        </header>
+
+        {/* Game cards */}
+        <div className="relative mt-12 border-y border-dashed border-white/15 py-8">
+          <GuideCorner className="-left-2 -top-2" />
+          <GuideCorner className="-right-2 -top-2" />
+          <GuideCorner className="-bottom-2 -left-2" />
+          <GuideCorner className="-bottom-2 -right-2" />
+
+          <p className="mb-5 text-center text-sm font-bold text-white/60">請選擇您要計算的遊戲</p>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {GAMES.map((game) => (
+              <Link
+                key={game.href}
+                href={game.href}
+                className={`${game.theme} group relative flex flex-col overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-[var(--paper)] text-[var(--ink)] shadow-xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:ring-2 hover:ring-[var(--gold)] active:scale-[0.98]`}
+              >
+                {/* Banner strip */}
+                <div className="hero-card relative flex items-center gap-4 px-5 py-5 text-white">
+                  <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-white/70 shadow-md">
+                    <Image src={game.icon} alt={game.name} fill sizes="56px" className="object-cover" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-serif-tc text-xl font-bold">{game.name}</p>
+                    <p className="text-sm font-bold text-white/70">{game.en}</p>
                   </div>
-                  <div className="ml-auto mr-5 opacity-0 group-hover:opacity-50 group-hover:mr-0 transition-all">
-                    <ArrowRight></ArrowRight>
+                  <span className="absolute right-4 top-3 text-[10px] tracking-[0.3em] text-white/50">★★★★★</span>
+                </div>
+
+                <div className="flex flex-1 flex-col gap-4 p-5">
+                  <p className="text-sm text-[var(--muted)]">{game.tagline}</p>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    {game.banners.map((id) => {
+                      const b = BANNERS[id];
+                      return (
+                        <div key={id} className="rounded-[calc(var(--radius)*0.7)] bg-[var(--paper-2)] p-3">
+                          <p className="text-sm font-bold">
+                            <span className="mr-1 text-xs text-[var(--accent)]">◆</span>
+                            {b.kind}池
+                          </p>
+                          <dl className="mt-2 space-y-1 font-mono text-xs text-[var(--muted)]">
+                            <div className="flex justify-between">
+                              <dt>基礎</dt>
+                              <dd className="font-bold text-[var(--ink)]">{(b.baseRate * 100).toFixed(1)}%</dd>
+                            </div>
+                            <div className="flex justify-between">
+                              <dt>保底</dt>
+                              <dd className="font-bold text-[var(--ink)]">{b.hardPity} 抽</dd>
+                            </div>
+                            <div className="flex justify-between">
+                              <dt>UP</dt>
+                              <dd className="font-bold text-[var(--ink)]">{b.upRate * 100}%</dd>
+                            </div>
+                          </dl>
+                        </div>
+                      );
+                    })}
                   </div>
-                </button>
-                <button className="group flex space-x-4 items-center bg-white/30 backdrop-blur-2xl p-4 px-5 hover:from-background hover:border-dashed border-zinc-100 hover:border-purple-400 hover:border-2 transition-all cursor-pointer hover:scale-105 hover:bg-purple-100">
-                  <Image src={'/game2.jpeg'} width={40} height={40} alt="崩壞：星穹鐵道" className="rounded-xl"></Image>
-                  <div className="flex flex-col items-start justify-center">
-                    <p className="font-bold">崩壞：星穹鐵道</p>
-                    <p className="font-sans font-bold opacity-50">Honkai: Star Rail</p>
+
+                  <div className="mt-auto flex items-center justify-between border-t border-dashed border-[var(--line)] pt-4">
+                    <span className="text-sm font-bold text-[var(--accent)]">開始計算</span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--slate)] text-white transition-transform group-hover:translate-x-1">
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
                   </div>
-                  <div className="ml-auto mr-5 opacity-0 group-hover:opacity-80 group-hover:mr-0 transition-all text-purple-500">
-                    <ArrowRight></ArrowRight>
-                  </div>
-                </button>
-              </div>
-              <div className="mt-auto opacity-50 text-xs text-white">
-                <p>2026 計概期末專案</p>
-                <p>遊戲抽卡機率分析</p>
-              </div>
-            </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
-      </div>
 
+        {/* Features */}
+        <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          {FEATURES.map(({ icon: Icon, title, desc }) => (
+            <div
+              key={title}
+              className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-md"
+            >
+              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#e7c36a]" />
+              <div>
+                <p className="text-sm font-bold">{title}</p>
+                <p className="mt-0.5 text-xs text-white/60">{desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <footer className="mt-auto pt-12 text-center text-xs text-white/45">
+          <p>2026 計概期末專案 · 遊戲抽卡機率分析</p>
+          <p>機率模型依照遊戲公告整理，結果僅供參考。</p>
+        </footer>
+      </main>
     </div>
   );
 }

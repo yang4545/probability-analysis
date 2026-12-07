@@ -24,3 +24,56 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ===== 計算器主題 ===== */
+/* 原神：提瓦特羊皮紙（暖金、銅橘） */
+.calc-theme,
+.theme-genshin {
+  --paper: #f6f1e7;
+  --paper-2: #ede5d4;
+  --line: #e3d5b0;
+  --gold: #d6aa4a;
+  --ink: #3d4357;
+  --slate: #4a5068;
+  --muted: #7a7f8f;
+  --accent: #bd6a30;
+  --radius: 3px;
+  --hero: linear-gradient(135deg, #8f4519 0%, #c47a3a 100%);
+  --overlay: linear-gradient(180deg, rgb(58 38 20 / 0.45) 0%, rgb(120 80 40 / 0.18) 55%, rgb(240 220 180 / 0.25) 100%);
+}
+
+/* 星穹鐵道：星際列車（冷紫、靛藍、星光） */
+.theme-hsr {
+  --paper: #f3f2fb;
+  --paper-2: #e6e4f5;
+  --line: #d3cdee;
+  --gold: #a68be6;
+  --ink: #2b2d4a;
+  --slate: #3c3670;
+  --muted: #74769a;
+  --accent: #7650d6;
+  --radius: 14px;
+  --hero: linear-gradient(135deg, #2e2a78 0%, #6a46cf 60%, #4a9cc9 100%);
+  --overlay: linear-gradient(180deg, rgb(20 14 60 / 0.55) 0%, rgb(60 40 140 / 0.25) 55%, rgb(120 180 230 / 0.15) 100%);
+}
+
+.page-overlay {
+  background: var(--overlay);
+}
+
+.hero-card {
+  background: var(--hero);
+}
+
+.paper {
+  background: var(--paper);
+  box-shadow: 0 10px 30px -12px rgb(20 25 50 / 0.35);
+}
+
+.font-serif-tc {
+  font-family: "Noto Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif;
+}
+
+.calc-theme input[type="number"]::-webkit-inner-spin-button {
+  opacity: 0.4;
+}
