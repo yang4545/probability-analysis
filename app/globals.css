@@ -25,36 +25,50 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* ===== 計算器主題 ===== */
-/* 原神：提瓦特羊皮紙（暖金、銅橘） */
+/* ===== 計算器主題（亮色） ===== */
+/* 原神：蒙德晴空（白、薄荷綠、翡翠、暖金） */
 .calc-theme,
 .theme-genshin {
-  --paper: #f6f1e7;
-  --paper-2: #ede5d4;
-  --line: #e3d5b0;
-  --gold: #d6aa4a;
-  --ink: #3d4357;
-  --slate: #4a5068;
-  --muted: #7a7f8f;
-  --accent: #bd6a30;
-  --radius: 3px;
-  --hero: linear-gradient(135deg, #8f4519 0%, #c47a3a 100%);
-  --overlay: linear-gradient(180deg, rgb(58 38 20 / 0.45) 0%, rgb(120 80 40 / 0.18) 55%, rgb(240 220 180 / 0.25) 100%);
+  --paper: rgb(255 255 255 / 0.9);
+  --paper-2: #edf6f3;
+  --line: #cfe4de;
+  --gold: #d3a645;
+  --ink: #1e3a3c;
+  --slate: #1f7a6d;
+  --on-slate: #ffffff;
+  --muted: #678482;
+  --accent: #1fa08a;
+  --good: #2b8a57;
+  --mid: #b5820f;
+  --bad: #c4473a;
+  --radius: 14px;
+  --hero: linear-gradient(135deg, #17806f 0%, #3dbb9f 100%);
+  --overlay: linear-gradient(180deg, rgb(236 248 244 / 0.72) 0%, rgb(246 251 249 / 0.86) 45%, rgb(255 255 255 / 0.92) 100%);
+  --budget: #c9962f;
+  --tab-bg: rgb(255 255 255 / 0.7);
+  color-scheme: light;
 }
 
-/* 星穹鐵道：星際列車（冷紫、靛藍、星光） */
+/* 星穹鐵道：星際列車（淡紫、靛藍、星光） */
 .theme-hsr {
-  --paper: #f3f2fb;
-  --paper-2: #e6e4f5;
-  --line: #d3cdee;
-  --gold: #a68be6;
+  --paper: rgb(255 255 255 / 0.9);
+  --paper-2: #efedfa;
+  --line: #dcd6f2;
+  --gold: #9d80e3;
   --ink: #2b2d4a;
-  --slate: #3c3670;
+  --slate: #4b3fa0;
+  --on-slate: #ffffff;
   --muted: #74769a;
   --accent: #7650d6;
-  --radius: 14px;
-  --hero: linear-gradient(135deg, #2e2a78 0%, #6a46cf 60%, #4a9cc9 100%);
-  --overlay: linear-gradient(180deg, rgb(20 14 60 / 0.55) 0%, rgb(60 40 140 / 0.25) 55%, rgb(120 180 230 / 0.15) 100%);
+  --good: #2f7f4a;
+  --mid: #b07a1f;
+  --bad: #b8443a;
+  --radius: 16px;
+  --hero: linear-gradient(135deg, #3b33a0 0%, #7a56db 60%, #5aa6d6 100%);
+  --overlay: linear-gradient(180deg, rgb(238 236 252 / 0.72) 0%, rgb(246 245 253 / 0.86) 45%, rgb(255 255 255 / 0.92) 100%);
+  --budget: #2f2a66;
+  --tab-bg: rgb(255 255 255 / 0.7);
+  color-scheme: light;
 }
 
 .page-overlay {
@@ -67,7 +81,8 @@ body {
 
 .paper {
   background: var(--paper);
-  box-shadow: 0 10px 30px -12px rgb(20 25 50 / 0.35);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px -16px rgb(30 50 80 / 0.28);
 }
 
 .font-serif-tc {

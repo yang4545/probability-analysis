@@ -41,40 +41,40 @@ const FEATURES = [
 function GuideCorner({ className }: { className: string }) {
   return (
     <span
-      className={`absolute z-10 h-4 w-4 rounded-[5px] border border-white/40 bg-white/20 backdrop-blur-md ${className}`}
+      className={`absolute z-10 h-4 w-4 rounded-[5px] border border-[#c9d2e3] bg-white/80 backdrop-blur-md ${className}`}
     />
   );
 }
 
 export default function Home() {
   return (
-    <div className="relative min-h-full overflow-hidden text-white">
+    <div className="relative min-h-full overflow-hidden text-[#25304a]">
       <Image src="/bg.jpg" alt="星空背景" fill priority sizes="100vw" className="fixed! -z-20 object-cover" />
-      <div className="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgb(30_25_70/0.25),rgb(8_10_30/0.65))]" />
+      <div className="fixed inset-0 -z-10 bg-[linear-gradient(160deg,rgb(232_247_242/0.82)_0%,rgb(248_248_255/0.88)_50%,rgb(238_235_252/0.84)_100%)]" />
 
       {/* 虛線參考線 */}
-      <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-[920px] -translate-x-1/2 border-x border-dashed border-white/15 md:block" />
+      <div className="pointer-events-none absolute inset-y-0 left-1/2 hidden w-[920px] -translate-x-1/2 border-x border-dashed border-[#c9d2e3] md:block" />
 
       <main className="relative mx-auto flex min-h-full max-w-[920px] flex-col px-5 py-14 md:px-10">
         {/* Hero */}
         <header className="text-center">
-          <p className="text-xs font-bold tracking-[0.35em] text-white/50">GACHA PROBABILITY ANALYSIS</p>
-          <h1 className="font-serif-tc mt-4 text-4xl font-bold drop-shadow-lg sm:text-5xl">
-            <span className="text-[#e7c36a]">✦</span> 遊戲抽卡機率分析 <span className="text-[#b9a3f0]">✦</span>
+          <p className="text-xs font-bold tracking-[0.35em] text-[#8a94ab]">GACHA PROBABILITY ANALYSIS</p>
+          <h1 className="font-serif-tc mt-4 text-4xl font-bold sm:text-5xl">
+            <span className="text-[#d3a645]">✦</span> 遊戲抽卡機率分析 <span className="text-[#9d80e3]">✦</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/70">
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#5f6b82]">
             輸入想抽的目標、目前的墊抽數與保底狀態，算出需要準備多少抽，以及手上的資源有多少機率達成。
           </p>
         </header>
 
         {/* Game cards */}
-        <div className="relative mt-12 border-y border-dashed border-white/15 py-8">
+        <div className="relative mt-12 border-y border-dashed border-[#c9d2e3] py-8">
           <GuideCorner className="-left-2 -top-2" />
           <GuideCorner className="-right-2 -top-2" />
           <GuideCorner className="-bottom-2 -left-2" />
           <GuideCorner className="-bottom-2 -right-2" />
 
-          <p className="mb-5 text-center text-sm font-bold text-white/60">請選擇您要計算的遊戲</p>
+          <p className="mb-5 text-center text-sm font-bold text-[#7a849b]">請選擇您要計算的遊戲</p>
 
           <div className="grid gap-6 md:grid-cols-2">
             {GAMES.map((game) => (
@@ -128,7 +128,7 @@ export default function Home() {
 
                   <div className="mt-auto flex items-center justify-between border-t border-dashed border-[var(--line)] pt-4">
                     <span className="text-sm font-bold text-[var(--accent)]">開始計算</span>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--slate)] text-white transition-transform group-hover:translate-x-1">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--slate)] text-[var(--on-slate)] transition-transform group-hover:translate-x-1">
                       <ArrowRight className="h-4 w-4" />
                     </span>
                   </div>
@@ -143,18 +143,18 @@ export default function Home() {
           {FEATURES.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
-              className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-md"
+              className="flex items-start gap-3 rounded-xl border border-[#dfe4ee] bg-white/80 p-4 shadow-sm backdrop-blur-md"
             >
-              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#e7c36a]" />
+              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#1fa08a]" />
               <div>
                 <p className="text-sm font-bold">{title}</p>
-                <p className="mt-0.5 text-xs text-white/60">{desc}</p>
+                <p className="mt-0.5 text-xs text-[#7a849b]">{desc}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <footer className="mt-auto pt-12 text-center text-xs text-white/45">
+        <footer className="mt-auto pt-12 text-center text-xs text-[#8a94ab]">
           <p>2026 計概期末專案 · 遊戲抽卡機率分析</p>
           <p>機率模型依照遊戲公告整理，結果僅供參考。</p>
         </footer>

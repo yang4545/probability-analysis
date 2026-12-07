@@ -114,11 +114,11 @@ export default function CdfChart({
 
       {budget !== null && budget > 0 && (
         <g>
-          <line x1={x(budget)} x2={x(budget)} y1={PAD.t - 6} y2={y(0)} stroke="var(--slate)" strokeWidth={1.5} />
+          <line x1={x(budget)} x2={x(budget)} y1={PAD.t - 6} y2={y(0)} stroke="var(--budget)" strokeWidth={1.5} />
           <text x={x(budget)} y={PAD.t - 12} textAnchor="middle" className="fill-[var(--ink)] font-mono text-[11px] font-bold">
             預算 {budget} 抽{budget > maxX ? " (超過最壞情況)" : ""}
           </text>
-          <circle cx={x(budget)} cy={y(at(budget))} r={4.5} fill="var(--slate)" />
+          <circle cx={x(budget)} cy={y(at(budget))} r={4.5} fill="var(--budget)" />
         </g>
       )}
 
@@ -128,7 +128,7 @@ export default function CdfChart({
           <circle cx={x(hover)} cy={y(at(hover))} r={5} fill="var(--accent)" stroke="var(--paper)" strokeWidth={2} />
           <g transform={`translate(${Math.min(x(hover) + 10, W - PAD.r - 120)}, ${Math.max(y(at(hover)) - 40, PAD.t)})`}>
             <rect width={118} height={32} rx={6} fill="var(--slate)" opacity={0.92} />
-            <text x={10} y={21} className="fill-white font-mono text-[12px] font-bold">
+            <text x={10} y={21} className="fill-[var(--on-slate)] font-mono text-[12px] font-bold">
               {hover} 抽 · {(at(hover) * 100).toFixed(1)}%
             </text>
           </g>
