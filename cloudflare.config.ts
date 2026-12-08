@@ -1,19 +1,14 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
-import { createWorkersResponseStoreServiceBindingConfig } from "@vinext/cloudflare/cache/config";
+import { createWorkersResponseStoreSelfContainedConfig } from "@vinext/cloudflare/cache/config";
 
-const responseStore = await createWorkersResponseStoreServiceBindingConfig({
-  worker: {
-    name: "probability-analysis-response-store",
-    compatibilityDate: "2026-12-03",
-  },
-  bucket: "probability-analysis-response-store-cache-bodies",
+const cache = await createWorkersResponseStoreSelfContainedConfig({
+   worker: "probability-analysis",
+   bucket: "probability-analysis-cache-bodies",
 });
-
-export const responseStoreServiceBinding = responseStore.serviceBindingWorker;
 
 export default defineConfig({
   worker: defineWorker({
-    ...responseStore.applicationWorker,
+    ...cache,
     name: "probability-analysis",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-03",
@@ -23,9 +18,10 @@ export default defineConfig({
       runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
     },
     env: {
-      ...responseStore.applicationWorker.env,
+      ...cache.env,
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
     },
+    exports: { ...cache.exports },
   }),
 });
