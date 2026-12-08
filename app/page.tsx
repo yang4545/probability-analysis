@@ -155,7 +155,6 @@ export default function Home() {
         </div>
 
         <footer className="mt-auto pt-12 text-center text-xs text-[#8a94ab]">
-          <p>2026 計概期末專案 · 遊戲抽卡機率分析</p>
           <p>機率模型依照遊戲公告整理，結果僅供參考。</p>
         </footer>
       </main>
