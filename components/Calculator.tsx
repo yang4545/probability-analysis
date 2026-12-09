@@ -336,7 +336,7 @@ export default function Calculator({ game }: { game: GameId }) {
                       ["軟保底每抽增加", `${Math.round(b.softPityStep * 100)}%`],
                       ["硬保底", `第 ${b.hardPity} 抽`],
                       ["未保底時取得目標", `${b.upRate * 100}%`],
-                      ["保底機制", b.fateMax > 1 ? `命定值滿 ${b.fateMax} 點必定` : "歪一次後必定"],
+                      ["保底機制", b.guaranteeLabel === "命定值" ? `命定值滿 ${b.fateMax} 點必定` : "歪一次後必定"],
                     ].map(([k, v]) => (
                       <div key={k} className="rounded-[calc(var(--radius)*0.6)] bg-[var(--paper-2)] px-3 py-2">
                         <dt className="text-xs text-[var(--muted)]">{k}</dt>
@@ -381,8 +381,8 @@ export default function Calculator({ game }: { game: GameId }) {
                 <Field label="已墊抽數">
                   <NumberInput value={pity} onChange={setPity} max={banner.hardPity - 1} />
                 </Field>
-                <Field label={banner.fateMax > 1 ? banner.guaranteeLabel : "大保底"}>
-                  {banner.fateMax > 1 ? (
+                <Field label={banner.guaranteeLabel === "命定值" ? "命定值" : "大保底"}>
+                  {banner.guaranteeLabel === "命定值" ? (
                     <Segmented
                       options={Array.from({ length: banner.fateMax + 1 }, (_, i) => ({ value: i, label: String(i) }))}
                       value={fate}

@@ -2,7 +2,7 @@
 // 機率規則依照 lib/rules.ts 的說明文字：
 //   - 軟保底後每抽固定增加 softPityStep（例如角色池 6%），到硬保底為 100%。
 //   - 保底狀態一般化為「累積點數」：未取得目標時 +1 點，滿 fateMax 點後下一個五星必定為目標。
-//     角色池、光錐池 fateMax = 1（大保底），原神武器池 fateMax = 2（命定值）。
+//     角色池、光錐池 fateMax = 1（大保底），原神武器池也是 fateMax = 1（命定值 1 點）。
 // 另外在同一次 DP 中額外記錄「第 k 個目標」的達成分佈，供里程碑表使用。
 
 export type GameId = "genshin" | "hsr";
@@ -64,8 +64,8 @@ export const BANNERS: Record<BannerId, BannerConfig> = {
     hardPity: 80,
     softPityStep: 0.07,
     upRate: 0.375,
-    fateMax: 2,
-    guaranteeLabel: "命定值 (本期)",
+    fateMax: 1,
+    guaranteeLabel: "命定值",
     rankLabel: (i) => `精 ${i + 1}`,
     unit: "把",
     maxTarget: 5,
