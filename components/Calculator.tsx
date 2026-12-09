@@ -289,7 +289,6 @@ export default function Calculator({ game }: { game: GameId }) {
             </span>
             <div>
               <h1 className="font-serif-tc text-2xl font-bold text-[var(--ink)] sm:text-3xl">{g.title}</h1>
-              <p className="mt-0.5 text-sm text-[var(--muted)]">輸入想抽的目標和手上的資源，算出抽到的機率。</p>
             </div>
           </div>
           <nav className="flex rounded-full border border-[var(--line)] bg-[var(--paper)] p-1 shadow-sm">
@@ -494,7 +493,7 @@ export default function Calculator({ game }: { game: GameId }) {
                   )}
                 </div>
                 <p className="mt-2 text-xs text-[var(--muted)]">
-                  把滑鼠移到曲線上 (手機用手指拖曳) 可以看任意抽數的達成機率。
+                  可以將鼠標放到曲線上查看更詳細的達成機率。
                 </p>
               </Panel>
             </div>
